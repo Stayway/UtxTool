@@ -69,18 +69,17 @@ public class G16 extends Img {
 
             int width;
             int height;
-            int planes;
             int bitCount;
 
             if (in.readInt() < 40) {
                 width = in.readUnsignedShort();
                 height = in.readUnsignedShort();
-                planes = in.readUnsignedShort();
+                in.readUnsignedShort();
                 bitCount = in.readUnsignedShort();
             } else {
                 width = in.readInt();
                 height = in.readInt();
-                planes = in.readUnsignedShort();
+                in.readUnsignedShort();
                 bitCount = in.readUnsignedShort();
             }
 

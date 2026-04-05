@@ -57,11 +57,13 @@ public class TextureProperties {
             int sizeType = (info >> 4) & 0b111;
             boolean array = info >> 7 == 1;
 
-            String structName = propertyType == 10 ?
-                    l2UnrealPackage.getNameTable().get(getCompactInt(buffer)).getName() : null;
+            if (propertyType == 10) {
+                l2UnrealPackage.getNameTable().get(getCompactInt(buffer)).getName();
+            }
             int size = getPropertySize(sizeType, buffer);
-            int arrayIndex = array && propertyType != 3 ? getCompactInt(buffer) : 0;
-
+            if (array && propertyType != 3) {
+                getCompactInt(buffer);
+            }
             byte[] objBytes = new byte[size];
             buffer.get(objBytes);
             ByteBuffer objBuffer = ByteBuffer.wrap(objBytes);

@@ -24,6 +24,7 @@ package acmi.l2.clientmod.l2tool;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.beans.InvalidationListener;
+import javafx.beans.Observable;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
@@ -41,7 +42,8 @@ public class L2Tool extends Application {
         return stage;
     }
 
-    @Override
+    @SuppressWarnings("unused")
+	@Override
     public void start(Stage stage) throws Exception {
         this.stage = stage;
 
@@ -55,6 +57,7 @@ public class L2Tool extends Application {
         stage.getIcons().add(new Image(L2Tool.class.getResourceAsStream("L2Tool.png")));
         stage.setScene(new Scene(parent));
         stage.show();
+
         Platform.runLater(() -> {
             stage.setWidth(Double.parseDouble(windowPrefs().get("width", String.valueOf(stage.getWidth()))));
             stage.setHeight(Double.parseDouble(windowPrefs().get("height", String.valueOf(stage.getHeight()))));
@@ -76,25 +79,31 @@ public class L2Tool extends Application {
             }
         });
 
-        stage.setOnCloseRequest(windowEvent -> Platform.exit());
+        stage.setOnCloseRequest(e -> Platform.exit());
 
         Platform.runLater(() -> {
-            InvalidationListener listener = observable -> {
-                if (stage.isMaximized()) {
-                    windowPrefs().putBoolean("maximized", true);
-                } else {
-                    windowPrefs().putBoolean("maximized", false);
-                    windowPrefs().put("x", String.valueOf(Math.round(stage.getX())));
-                    windowPrefs().put("y", String.valueOf(Math.round(stage.getY())));
-                    windowPrefs().put("width", String.valueOf(Math.round(stage.getWidth())));
-                    windowPrefs().put("height", String.valueOf(Math.round(stage.getHeight())));
-                }
-            };
+            InvalidationListener listener = this::onWindowBoundsChanged;
             stage.xProperty().addListener(listener);
             stage.yProperty().addListener(listener);
             stage.widthProperty().addListener(listener);
             stage.heightProperty().addListener(listener);
         });
+    }
+
+    private void onWindowBoundsChanged(Observable observable) {
+        saveWindowState();
+    }
+
+    private void saveWindowState() {
+        if (stage.isMaximized()) {
+            windowPrefs().putBoolean("maximized", true);
+        } else {
+            windowPrefs().putBoolean("maximized", false);
+            windowPrefs().put("x", String.valueOf(Math.round(stage.getX())));
+            windowPrefs().put("y", String.valueOf(Math.round(stage.getY())));
+            windowPrefs().put("width", String.valueOf(Math.round(stage.getWidth())));
+            windowPrefs().put("height", String.valueOf(Math.round(stage.getHeight())));
+        }
     }
 
     public static Preferences getPrefs() {

@@ -1,24 +1,48 @@
-apply plugin: 'java'
-apply plugin: 'application'
-
-repositories{
-    maven { url "https://raw.githubusercontent.com/acmi/L2MvnRepo/master" }
+plugins {
+    id 'java'
+    id 'application'
+    id 'eclipse'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
-dependencies{
-    compile group:'acmi.l2.clientmod', name:'l2io', version: '2.2.+'
-    compile group:'acmi.util', name:'autocomletecombobox', version: '1.1'
-    compile group:'gr.zdimensions', name:'jsquish', version: '1.0'
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
-mainClassName = "acmi.l2.clientmod.l2tool.L2Tool"
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://raw.githubusercontent.com/acmi/L2MvnRepo/master")
+    }
+}
+
+javafx {
+    version = "21"
+    modules = ['javafx.controls', 'javafx.fxml', 'javafx.graphics', 'javafx.base', 'javafx.swing']
+}
+
+dependencies {
+    implementation "acmi.l2.clientmod:l2io:2.2.+"
+    implementation "acmi.util:autocomletecombobox:1.1"
+    implementation "gr.zdimensions:jsquish:1.0"
+}
+
+application {
+    mainClass = "acmi.l2.clientmod.l2tool.L2Tool"
+}
 
 jar {
     manifest {
-        attributes "Main-Class": mainClassName
+        attributes(
+            'Main-Class': application.mainClass.get()
+        )
     }
 
     from {
-        configurations.compile.collect { it.isDirectory() ? it : zipTree(it) }
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

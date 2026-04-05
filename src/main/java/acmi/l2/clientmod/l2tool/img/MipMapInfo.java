@@ -59,7 +59,7 @@ public class MipMapInfo {
         info.offsets = new int[getCompactInt(texture)];
         info.sizes = new int[info.offsets.length];
 
-        UnrealPackage.Entry palette = up.objectReference(properties.getPalette());
+        UnrealPackage.Entry<?> palette = up.objectReference(properties.getPalette());
         if (palette != null)
             info.palette = Palette.getRGBA((UnrealPackage.ExportEntry) palette);
 

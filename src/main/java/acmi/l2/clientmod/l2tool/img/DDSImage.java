@@ -841,8 +841,7 @@ public class DDSImage {
                 throw new IllegalArgumentException("d3dFormat must be one of the known formats");
         }
 
-        // Now check the mipmaps against this size
-        int curSize = topmostMipmapSize;
+     // Now check the mipmaps against this size
         int totalSize = 0;
         for (int i = 0; i < mipmapData.length; i++) {
 //            if (mipmapData[i].remaining() != curSize) {

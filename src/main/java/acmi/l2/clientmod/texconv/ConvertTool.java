@@ -197,7 +197,7 @@ public class ConvertTool {
         }
     }
 
-    private static int ref(UnrealPackage.Entry e) {
+    private static int ref(UnrealPackage.Entry<?> e) {
         return e == null ? 0 : e.getObjectReference();
     }
 

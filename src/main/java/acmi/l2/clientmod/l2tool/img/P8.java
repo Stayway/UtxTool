@@ -65,12 +65,11 @@ public class P8 extends Img {
                 int headerSize = in.readInt();
                 int width;
                 int height;
-                int planes;
                 int bitCount;
                 if (headerSize == 12) {
                     width = in.readUnsignedShort();
                     height = in.readUnsignedShort();
-                    planes = in.readUnsignedShort();
+                    in.readUnsignedShort();
                     bitCount = in.readUnsignedShort();
                 } else {
                     if (headerSize != 40) {
@@ -79,7 +78,7 @@ public class P8 extends Img {
 
                     width = in.readInt();
                     height = in.readInt();
-                    planes = in.readUnsignedShort();
+                    in.readUnsignedShort();
                     bitCount = in.readUnsignedShort();
                 }
 
