@@ -10,4 +10,4 @@ Run
 
 Requirements
 ------------
-Java 8u40 or later is required.
+Java 25 or later is required.
